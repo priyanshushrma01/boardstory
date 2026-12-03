@@ -1,0 +1,564 @@
+/* ============ Admin dashboard (staff only) — uses the §3 tokens from globals.css ============ */
+.ad {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--espresso);
+  font-family: var(--f-ui);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ad-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 32px;
+  background: var(--espresso);
+  color: var(--on-dark);
+}
+.ad-brand {
+  font-family: var(--f-display);
+  font-size: 19px;
+  color: var(--paper);
+  text-decoration: none;
+}
+.ad-brand span {
+  margin-left: 6px;
+  font-family: var(--f-ui);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-on-dark);
+}
+.ad-staff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.ad-link-btn {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: inherit;
+  color: var(--paper);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ad-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+}
+.ad-h1 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.ad-h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.ad-sub,
+.ad-dim {
+  color: var(--muted-2);
+}
+.ad-dim {
+  display: block;
+  font-size: 13px;
+}
+.ad-strong {
+  font-weight: 600;
+}
+.ad-head {
+  margin-bottom: 18px;
+}
+.ad-sub {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.ad-empty {
+  padding: 28px;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+/* Status tabs */
+.ad-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+  scrollbar-width: thin;
+}
+.ad-tabs a {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--espresso);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ad-tabs a span {
+  margin-left: 4px;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+}
+.ad-tabs a[aria-current='page'] {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--paper);
+}
+.ad-tabs a[aria-current='page'] span {
+  color: var(--on-dark);
+}
+
+/* Filters */
+.ad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+}
+.ad-filters label {
+  display: grid;
+  gap: 4px;
+}
+.ad-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ad-hint {
+  font-weight: 400;
+  color: var(--muted-3);
+}
+.ad select,
+.ad input:not([type='hidden']),
+.ad textarea {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--espresso);
+  font: inherit;
+  font-size: 15px;
+}
+.ad input[name='ref'] {
+  width: 130px;
+  text-transform: uppercase;
+}
+.ad textarea {
+  width: 100%;
+  resize: vertical;
+}
+.ad :focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.ad-filter-btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ad-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.ad-btn-primary {
+  background: var(--clay);
+  color: var(--btn-ink);
+}
+.ad-btn-primary:hover:not(:disabled) {
+  background: var(--clay-hover);
+}
+.ad-btn-secondary {
+  background: var(--paper);
+  border-color: var(--input-border);
+  color: var(--espresso);
+}
+.ad-btn-secondary:hover:not(:disabled) {
+  border-color: var(--espresso);
+}
+.ad-btn-danger {
+  background: var(--paper);
+  border-color: #c9a497;
+  color: #8a2c14;
+}
+.ad-btn-danger:hover:not(:disabled) {
+  border-color: #8a2c14;
+}
+.ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.ad-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.ad-why {
+  font-size: 13px;
+  color: var(--muted-2);
+}
+.ad-msg {
+  font-size: 13px;
+  color: var(--olive);
+}
+.ad-msg:empty {
+  display: none;
+}
+.ad-msg-err {
+  color: #8a2c14;
+}
+
+/* Badges */
+.ad-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--blush);
+  color: var(--espresso);
+}
+.ad-st-pending,
+.ad-ds-awaiting_approval,
+.ad-sv-unverified {
+  background: #f3dfb5;
+  color: #5a3b00;
+}
+.ad-st-confirmed,
+.ad-st-engraving,
+.ad-st-packed {
+  background: #dfe3cc;
+  color: #39411f;
+}
+.ad-st-dispatched {
+  background: #d9e3ea;
+  color: #22394a;
+}
+.ad-st-delivered,
+.ad-ds-approved,
+.ad-sv-serviceable {
+  background: #d3e2c4;
+  color: #2e4318;
+}
+.ad-st-cancelled,
+.ad-st-returned,
+.ad-ds-changes_requested,
+.ad-sv-unserviceable {
+  background: #f1d2c6;
+  color: #7a2711;
+}
+.ad-ds-not_required {
+  background: #ece4da;
+  color: var(--muted);
+}
+
+/* Order table (cards below 760px) */
+.ad-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.ad-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f9f1e7;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ad-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #efe3d5;
+  vertical-align: top;
+}
+.ad-table tr:last-child td {
+  border-bottom: 0;
+}
+.ad-table tbody tr:hover {
+  background: #fdf6ec;
+}
+.ad-ref {
+  font-weight: 700;
+  color: var(--clay);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ad-next {
+  color: var(--muted);
+}
+.ad-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* Order detail */
+.ad-back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ad-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.ad-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ad-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ad-col {
+  display: grid;
+  gap: 20px;
+}
+.ad-card {
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+}
+.ad-preview {
+  margin-bottom: 16px;
+}
+.ad-preview .bp {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ad-preview figcaption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--muted-2);
+}
+.ad-dl {
+  display: grid;
+  gap: 10px;
+}
+.ad-dl > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+.ad-dl dt {
+  font-size: 13px;
+  color: var(--muted-2);
+}
+.ad-engrave {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ad-steps {
+  list-style: decimal;
+  padding-left: 22px;
+  display: grid;
+  gap: 2px;
+}
+.ad-steps .ad-engrave {
+  font-size: 15px;
+  font-weight: 500;
+}
+.ad-nextline {
+  font-size: 15px;
+}
+.ad-times {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #efe3d5;
+  font-size: 14px;
+}
+.ad-address {
+  margin-top: 8px;
+  font-style: normal;
+}
+.ad-note {
+  display: grid;
+  gap: 8px;
+}
+.ad-history {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.ad-history time {
+  display: inline-block;
+  min-width: 110px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.ad-history .ad-dim {
+  display: inline;
+}
+
+/* Sign-in */
+.ad-login {
+  max-width: 380px;
+  margin: 8vh auto 0;
+}
+.ad-login .ad-h1 {
+  margin-bottom: 18px;
+}
+.ad-login-form {
+  display: grid;
+  gap: 8px;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+}
+.ad-login-form .ad-btn {
+  margin-top: 10px;
+}
+.ad-login-form .ad-label {
+  margin-top: 6px;
+}
+
+@media (max-width: 1024px) {
+  .ad-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 759px) {
+  .ad-top {
+    padding: 10px 16px;
+  }
+  .ad-main {
+    padding: 18px 16px 48px;
+  }
+  .ad-h1 {
+    font-size: 25px;
+  }
+  .ad-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+  }
+  .ad-filters select,
+  .ad-filters input:not([type='hidden']) {
+    width: 100%;
+    min-width: 0;
+  }
+  .ad-filter-btns {
+    grid-column: 1 / -1;
+  }
+  .ad-filter-btns .ad-btn {
+    flex: 1;
+  }
+  .ad-table,
+  .ad-table tbody,
+  .ad-table tr,
+  .ad-table td {
+    display: block;
+  }
+  .ad-table {
+    background: none;
+    border: 0;
+  }
+  .ad-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ad-table tr {
+    position: relative;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+  }
+  .ad-table td {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 8px;
+    padding: 3px 0;
+    border: 0;
+  }
+  .ad-table td::before {
+    content: attr(data-k);
+    font-size: 12px;
+    color: var(--muted-3);
+    padding-top: 2px;
+  }
+  .ad-table td .ad-badge {
+    justify-self: start;
+  }
+  .ad-card {
+    padding: 16px;
+  }
+  .ad-dl > div {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .ad-history time {
+    display: block;
+  }
+  .ad-act {
+    width: 100%;
+  }
+}

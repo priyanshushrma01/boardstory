@@ -18,7 +18,7 @@ export const serviceability = pgEnum('serviceability', ['unverified', 'serviceab
 export const engravingMode = pgEnum('engraving_mode', ['message', 'wedding', 'recipe', 'none']);
 export const engravingFont = pgEnum('engraving_font', ['classic', 'modern', 'elegant']);
 
-/** One row per COD order. The admin dashboard (to be built) reads and updates this table. */
+/** One row per COD order. The admin dashboard (`/admin`) reads and updates this table. */
 export const orders = pgTable(
   'orders',
   {
@@ -57,10 +57,35 @@ export const orders = pgTable(
     dispatchedAt: timestamp('dispatched_at', { withTimezone: true }),
     deliveredAt: timestamp('delivered_at', { withTimezone: true }),
     cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+    returnedAt: timestamp('returned_at', { withTimezone: true }),
     internalNote: text('internal_note'),
   },
-  (t) => [index('orders_status_created_idx').on(t.status, t.createdAt)],
+  (t) => [index('orders_status_created_idx').on(t.status, t.createdAt), index('orders_created_idx').on(t.createdAt)],
 );
 
 export type OrderRow = typeof orders.$inferSelect;
 export type NewOrderRow = typeof orders.$inferInsert;
+
+export const orderEventKind = pgEnum('order_event_kind', ['status', 'design', 'serviceability', 'note']);
+
+/**
+ * Audit trail for the admin dashboard: one row per change a staff member makes to an order
+ * (who, when, what changed from → to). Values are enum strings only; never customer data.
+ */
+export const orderEvents = pgTable(
+  'order_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+    actor: text('actor').notNull(),
+    kind: orderEventKind('kind').notNull(),
+    fromValue: text('from_value'),
+    toValue: text('to_value'),
+  },
+  (t) => [index('order_events_order_idx').on(t.orderId, t.at)],
+);
+
+export type OrderEventRow = typeof orderEvents.$inferSelect;

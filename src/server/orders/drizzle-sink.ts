@@ -1,10 +1,7 @@
 import { eq } from 'drizzle-orm';
-import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
+import type { AnyPgDb } from '@/db/client';
 import { orders, type OrderRow } from '@/db/schema';
 import { DuplicateRefError, type OrderSink, type StoredOrder } from './types';
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyPgDb = PgDatabase<PgQueryResultHKT, any>;
 
 function isUniqueViolation(e: unknown): boolean {
   for (let cur: unknown = e, i = 0; cur && i < 4; i++) {
@@ -51,27 +48,29 @@ export class DrizzleOrderSink implements OrderSink {
 
   async getByRef(ref: string): Promise<StoredOrder | null> {
     const rows: OrderRow[] = await this.db.select().from(orders).where(eq(orders.ref, ref)).limit(1);
-    const r = rows[0];
-    if (!r) return null;
-    return {
-      ref: r.ref,
-      createdAt: r.createdAt.toISOString(),
-      status: r.status,
-      designStatus: r.designStatus,
-      serviceability: r.serviceability,
-      engraving: { mode: r.engravingMode, font: r.engravingFont, ...r.engraving },
-      customer: { name: r.customerName, mobile: r.customerMobile },
-      address: {
-        pincode: r.addressPincode,
-        city: r.addressCity,
-        house: r.addressHouse,
-        area: r.addressArea,
-        landmark: r.addressLandmark,
-        state: r.addressState,
-      },
-      amountInr: r.amountInr,
-      paymentMethod: 'cod',
-      spellingConfirmed: r.spellingConfirmed,
-    };
+    return rows[0] ? rowToStoredOrder(rows[0]) : null;
   }
+}
+
+export function rowToStoredOrder(r: OrderRow): StoredOrder {
+  return {
+    ref: r.ref,
+    createdAt: r.createdAt.toISOString(),
+    status: r.status,
+    designStatus: r.designStatus,
+    serviceability: r.serviceability,
+    engraving: { mode: r.engravingMode, font: r.engravingFont, ...r.engraving },
+    customer: { name: r.customerName, mobile: r.customerMobile },
+    address: {
+      pincode: r.addressPincode,
+      city: r.addressCity,
+      house: r.addressHouse,
+      area: r.addressArea,
+      landmark: r.addressLandmark,
+      state: r.addressState,
+    },
+    amountInr: r.amountInr,
+    paymentMethod: 'cod',
+    spellingConfirmed: r.spellingConfirmed,
+  };
 }

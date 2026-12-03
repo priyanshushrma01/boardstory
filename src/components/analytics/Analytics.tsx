@@ -8,13 +8,14 @@ import { readConsent, writeConsent, type Consent } from '@/lib/analytics';
 /**
  * GA4 + Meta Pixel, loaded only when an ID is configured (NEXT_PUBLIC_GA4_ID /
  * NEXT_PUBLIC_META_PIXEL_ID) AND the visitor accepts. Decline is the default:
- * nothing loads until "Accept". With no IDs set, this renders nothing at all.
+ * nothing loads until "Accept". With no IDs set, this renders nothing at all. Never runs on /admin.
  */
 export function Analytics() {
   const [consent, setConsent] = useState<Consent | 'unknown'>('unknown');
 
   useEffect(() => {
-    if (!analyticsConfigured) return;
+    // Never on the staff dashboard: no banner, no tags, no page views of order pages.
+    if (!analyticsConfigured || window.location.pathname.startsWith('/admin')) return;
     const sync = () => setConsent(readConsent());
     sync();
     window.addEventListener('bs:consent', sync);

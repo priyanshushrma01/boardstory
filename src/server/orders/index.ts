@@ -1,6 +1,7 @@
 import 'server-only';
 import { randomInt } from 'node:crypto';
 import { PRICE_INR } from '@/config/site';
+import { getDb } from '@/db/client';
 import { DrizzleOrderSink } from './drizzle-sink';
 import { JsonFileOrderSink } from './json-sink';
 import { DuplicateRefError, type NewOrder, type OrderSink, type StoredOrder } from './types';
@@ -8,15 +9,14 @@ import { DuplicateRefError, type NewOrder, type OrderSink, type StoredOrder } fr
 let sink: OrderSink | null = null;
 
 /**
- * DATABASE_URL set → Neon PostgreSQL (Drizzle). Otherwise, in development only, the JSON file sink.
+ * DATABASE_URL set → PostgreSQL via Drizzle (Neon; `pglite:` locally). Otherwise, in development only, the JSON file sink.
  * Production without DATABASE_URL fails loudly rather than silently losing orders.
  */
 export async function getOrderSink(): Promise<OrderSink> {
   if (sink) return sink;
-  if (process.env.DATABASE_URL) {
-    const { neon } = await import('@neondatabase/serverless');
-    const { drizzle } = await import('drizzle-orm/neon-http');
-    sink = new DrizzleOrderSink(drizzle(neon(process.env.DATABASE_URL)));
+  const db = await getDb();
+  if (db) {
+    sink = new DrizzleOrderSink(db);
   } else if (process.env.NODE_ENV !== 'production' || process.env.ALLOW_JSON_ORDER_SINK === '1') {
     sink = new JsonFileOrderSink();
   } else {
