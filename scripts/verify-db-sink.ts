@@ -1,19 +1,18 @@
 /**
  * Verifies the Postgres order sink end to end against an in-process Postgres (PGlite),
- * using the real Drizzle migration. Run: npm run verify:db
+ * using the real Drizzle migrations. Run: npm run verify:db
  */
-import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
+import { migrate } from 'drizzle-orm/pglite/migrator';
 import { DrizzleOrderSink } from '../src/server/orders/drizzle-sink';
 import { placeOrder } from '../src/server/orders';
 import { DuplicateRefError } from '../src/server/orders/types';
 
 async function main() {
-  const client = new PGlite();
-  const sql = readFileSync(new URL('../drizzle/0000_init.sql', import.meta.url), 'utf8');
-  for (const stmt of sql.split('--> statement-breakpoint')) if (stmt.trim()) await client.exec(stmt);
-  const sink = new DrizzleOrderSink(drizzle(client));
+  const db = drizzle(new PGlite());
+  await migrate(db, { migrationsFolder: 'drizzle' });
+  const sink = new DrizzleOrderSink(db);
 
   const order = await placeOrder(
     {

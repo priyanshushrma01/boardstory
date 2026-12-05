@@ -10,7 +10,10 @@
     "verify:db": "tsx --conditions=react-server scripts/verify-db-sink.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify:admin": "tsx --conditions=react-server scripts/verify-admin.ts",
+    "admin:hash-password": "tsx scripts/hash-password.ts",
+    "dev:setup": "tsx --conditions=react-server scripts/dev-setup.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
