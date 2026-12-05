@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { validateEngraving } from '@/lib/engraving';
 import { digits, normaliseMobile, validateCustomer, type AddressInput, type CustomerInput } from '@/lib/order-validation';
 import { placeOrder } from '@/server/orders';
+import { sendOrderAlert } from '@/server/order-alert';
 import { getPincodeChecker } from '@/server/pincode';
 import { MAX_ATTEMPTS, MAX_ORDERS, allowed, clientIp, hit } from '@/server/rate-limit';
 
@@ -76,6 +77,7 @@ export async function POST(req: Request) {
       serviceability,
     });
     hit('o:' + ip, MAX_ORDERS);
+    after(() => sendOrderAlert(order, new URL(req.url).origin));
     return NextResponse.json({ ref: order.ref }, { status: 201 });
   } catch (e) {
     // Log the failure type only — never the request body or DB error text (it can echo query params).
