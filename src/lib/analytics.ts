@@ -4,7 +4,7 @@ import { ANALYTICS, PRICE_INR, analyticsConfigured } from '@/config/site';
 
 /**
  * Conversion events (client side). Fire-and-forget; a no-op unless an analytics ID is
- * configured AND the visitor accepted the consent banner.
+ * configured and the visitor has not opted out.
  *
  * Never pass personal data: no names, phone numbers, addresses, engraving text or refs.
  *
@@ -65,7 +65,7 @@ const META: Record<ClientEvent, { name: string; custom: boolean }> = {
 type W = Window & { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
 
 export function track(event: ClientEvent, params: Params = {}) {
-  if (typeof window === 'undefined' || !analyticsConfigured || readConsent() !== 'granted') return;
+  if (typeof window === 'undefined' || !analyticsConfigured || readConsent() === 'denied') return;
   const w = window as W;
   const value = { currency: 'INR', value: PRICE_INR };
   const safe: Params = { mode: params.mode, font: params.font };

@@ -45,8 +45,10 @@ export default function PrivacyPage() {
 
         <h2>Analytics and cookies</h2>
         <p>
-          We only use analytics or advertising measurement cookies if you agree to them in the cookie banner; declining is the
-          default. These measurements never include your name, number, address or engraving.
+          We use analytics and advertising measurement cookies (Google Analytics and the Meta Pixel) to understand which ads
+          bring people to the site. You can opt out from the cookie notice on your first visit, or by clearing this site’s
+          data in your browser and choosing “Opt out”. These measurements never include your name, number, address or
+          engraving.
         </p>
 
         <h2>How long we keep it</h2>

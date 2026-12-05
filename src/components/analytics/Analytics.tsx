@@ -6,9 +6,9 @@ import { ANALYTICS, analyticsConfigured } from '@/config/site';
 import { readConsent, writeConsent, type Consent } from '@/lib/analytics';
 
 /**
- * GA4 + Meta Pixel, loaded only when an ID is configured (NEXT_PUBLIC_GA4_ID /
- * NEXT_PUBLIC_META_PIXEL_ID) AND the visitor accepts. Decline is the default:
- * nothing loads until "Accept". With no IDs set, this renders nothing at all. Never runs on /admin.
+ * GA4 + Meta Pixel, loaded when an ID is configured (NEXT_PUBLIC_GA4_ID / NEXT_PUBLIC_META_PIXEL_ID)
+ * unless the visitor opts out. First visit shows a notice with an opt-out; opting out stops loading
+ * from the next page on. With no IDs set, this renders nothing at all. Never runs on /admin.
  */
 export function Analytics() {
   const [consent, setConsent] = useState<Consent | 'unknown'>('unknown');
@@ -24,28 +24,23 @@ export function Analytics() {
 
   if (!analyticsConfigured || consent === 'unknown') return null;
 
-  if (consent === null) {
-    return (
-      <div className="consent" role="region" aria-label="Cookie consent">
-        <p>
-          May we use analytics cookies to understand which ads bring people here? Nothing is tracked unless you say yes.
-        </p>
-        <div className="consent-btns">
-          <button type="button" className="btn btn-outline consent-btn" onClick={() => writeConsent('denied')}>
-            No thanks
-          </button>
-          <button type="button" className="btn btn-clay consent-btn" onClick={() => writeConsent('granted')}>
-            Allow
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (consent !== 'granted') return null;
+  if (consent === 'denied') return null;
 
   return (
     <>
+      {consent === null && (
+        <div className="consent" role="region" aria-label="Cookie notice">
+          <p>We use cookies to measure which ads bring people here. They never include your name, number, address or engraving.</p>
+          <div className="consent-btns">
+            <button type="button" className="btn btn-outline consent-btn" onClick={() => writeConsent('denied')}>
+              Opt out
+            </button>
+            <button type="button" className="btn btn-clay consent-btn" onClick={() => writeConsent('granted')}>
+              OK
+            </button>
+          </div>
+        </div>
+      )}
       {ANALYTICS.ga4Id && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4Id}`} strategy="afterInteractive" />
