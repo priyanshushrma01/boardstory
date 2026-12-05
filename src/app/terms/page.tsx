@@ -21,7 +21,7 @@ export default function TermsPage() {
 
         <h2>Who we are</h2>
         <p>
-          This website is run by {BUSINESS.legalName} (“{BUSINESS.brand}”, “we”), {BUSINESS.registeredAddress}. GSTIN: {BUSINESS.gstin}.
+          This website is run by {BUSINESS.legalName} (“{BUSINESS.brand}”, “we”), {BUSINESS.registeredAddress}.{BUSINESS.gstin ? ` GSTIN: ${BUSINESS.gstin}.` : ''}
         </p>
 
         <h2>The product</h2>

@@ -38,23 +38,23 @@ export const DISPATCH_FROM = DESIGN_CONFIRMATION === 'checkout' ? 'your order' :
 export const DELIVERY_FROM = DESIGN_CONFIRMATION === 'checkout' ? 'your order' : 'design approval';
 
 /**
- * Business details for the legal pages. OPEN: Boardstory to supply.
- * Bracketed values render visibly as placeholders until replaced.
+ * Business details for the legal pages. Boardstory is run by an individual (no company yet).
+ * Leave gstin empty until registered; the Terms page hides the line while it is empty.
  */
 export const BUSINESS = {
   brand: 'Boardstory',
-  legalName: '[Registered business name]',
-  registeredAddress: '[Registered address]',
-  gstin: '[GSTIN]',
+  legalName: 'Priyanshu Sharma',
+  registeredAddress: 'D Block, Fateh Nagar, New Delhi',
+  gstin: '',
   grievanceOfficer: {
-    name: '[Grievance officer name]',
+    name: 'Priyanshu Sharma',
     email: SUPPORT.email,
     phoneLabel: SUPPORT.whatsappLabel,
   },
-  jurisdictionCity: '[City]',
-  legalLastUpdated: '[Date]',
-  orderRetention: '[retention period]',
-} as const;
+  jurisdictionCity: 'New Delhi',
+  legalLastUpdated: '5 December 2026',
+  orderRetention: 'up to 2 years after delivery',
+} as { brand: string; legalName: string; registeredAddress: string; gstin: string; grievanceOfficer: { name: string; email: string; phoneLabel: string }; jurisdictionCity: string; legalLastUpdated: string; orderRetention: string };
 
 /**
  * Analytics (HANDOFF §12.5). Disabled unless an ID is set AND the visitor
