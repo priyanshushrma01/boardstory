@@ -31,7 +31,7 @@ export const POLICY = {
  *  - 'whatsapp':  the team confirms each design on WhatsApp → confirmation page says to expect it.
  */
 export type DesignConfirmationMode = 'undecided' | 'checkout' | 'whatsapp';
-export const DESIGN_CONFIRMATION = 'undecided' as DesignConfirmationMode;
+export const DESIGN_CONFIRMATION = 'checkout' as DesignConfirmationMode;
 
 /** Phrases that depend on DESIGN_CONFIRMATION. */
 export const DISPATCH_FROM = DESIGN_CONFIRMATION === 'checkout' ? 'your order' : 'design confirmation';
